@@ -1,0 +1,217 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Birthday Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758f;
+        }
+
+        body {
+            font-family: 'Pyidaungsu', sans-serif;
+            background: radial-gradient(circle at center, #fff5f5 0%, #ffe3e3 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Typewriter Cursor Effect */
+        .typewriter::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: var(--primary);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating Balloon Styles */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 1;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 2px;
+            height: 60px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Premium Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-radius: 2rem;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .cake-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 100, 150, 0.5));
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 16px;
+            background: #ffd700;
+            top: -20px;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ပူပေါင်းများအတွက် Background -->
+    <div id="balloon-zone" class="fixed inset-0 pointer-events-none"></div>
+
+    <div class="glass-card relative z-10 p-8 md:p-12 max-w-lg w-full mx-4 text-center">
+        <!-- Floating Elements -->
+        <div class="absolute -top-12 -left-8 text-6xl animate-bounce" style="animation-duration: 3s">🎈</div>
+        <div class="absolute -top-12 -right-8 text-6xl animate-bounce" style="animation-duration: 2.5s">🎉</div>
+
+        <h1 class="cursive text-5xl text-pink-600 mb-2">Happy Birthday</h1>
+        
+        <!-- Interactive Cake SVG -->
+        <div class="my-8 flex justify-center">
+            <svg width="200" height="180" viewBox="0 0 200 180" class="cake-glow transform hover:scale-110 transition-transform cursor-pointer" onclick="celebrate()">
+                <!-- Tier 1 -->
+                <rect x="40" y="110" width="120" height="50" rx="10" fill="#ff8fa3" />
+                <path d="M40 120 Q70 110 100 120 T160 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+                <!-- Tier 2 -->
+                <rect x="60" y="75" width="80" height="35" rx="8" fill="#ffb3c1" />
+                <!-- Candles -->
+                <g class="candles">
+                    <rect x="75" y="55" width="4" height="20" fill="#fff" />
+                    <circle cx="77" cy="50" r="4" fill="#ffb703" class="animate-pulse" />
+                    
+                    <rect x="98" y="50" width="4" height="25" fill="#fff" />
+                    <circle cx="100" cy="45" r="5" fill="#fb8500" class="animate-pulse" />
+                    
+                    <rect x="121" y="55" width="4" height="20" fill="#fff" />
+                    <circle cx="123" cy="50" r="4" fill="#ffb703" class="animate-pulse" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Typewriter Text Container -->
+        <div class="min-h-[120px] mb-8">
+            <p id="wish-text" class="typewriter text-xl text-gray-800 font-bold leading-relaxed"></p>
+        </div>
+
+        <button onclick="celebrate()" class="group relative px-8 py-4 font-bold text-white transition-all bg-pink-500 rounded-full hover:bg-pink-600 active:scale-95 shadow-xl overflow-hidden">
+            <span class="relative z-10 flex items-center gap-2">
+                ဖယောင်းတိုင်မှုတ်မယ် <span class="group-hover:rotate-12 transition-transform">🕯️</span>
+            </span>
+            <div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+        </button>
+
+        <p class="mt-6 text-sm text-pink-400 font-medium italic">With lots of love ❤️</p>
+    </div>
+
+    <script>
+        const message = "မွေးနေ့မှစ၍ နောင်နှစ်ပေါင်းများစွာတိုင် ကိုယ်စိတ်နှစ်ဖြာ ကျန်းမာချမ်းသာပြီး လိုအင်ဆန္ဒများ ပြည့်ဝပါစေကြောင်း ဆုမွန်ကောင်းတောင်းအပ်ပါသည်။";
+        const textElement = document.getElementById('wish-text');
+        let index = 0;
+
+        // စာရေးသလိုဖြစ်အောင်လုပ်တဲ့ function
+        function typeWriter() {
+            if (index < message.length) {
+                textElement.innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); // စာလုံးပေါ်တဲ့ အမြန်နှုန်း
+            }
+        }
+
+        // ပူပေါင်းများ ဖန်တီးခြင်း
+        function createBalloon() {
+            const zone = document.getElementById('balloon-zone');
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#8093f1', '#b388eb', '#f1c0e8'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const size = Math.random() * (70 - 40) + 40;
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.25) + 'px';
+            balloon.style.backgroundColor = color;
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.opacity = Math.random() * (0.8 - 0.4) + 0.4;
+            
+            const duration = Math.random() * (12 - 7) + 7;
+            balloon.animate([
+                { transform: 'translateY(0) rotate(0deg)' },
+                { transform: `translateY(-120vh) rotate(${Math.random() * 40 - 20}deg)` }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            }).onfinish = () => balloon.remove();
+
+            zone.appendChild(balloon);
+        }
+
+        // စက္ကူအပိုင်းအစလေးများ (Confetti)
+        function createConfetti() {
+            for(let i=0; i<60; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 60%)`;
+                document.body.appendChild(p);
+
+                p.animate([
+                    { transform: `translateY(0) rotate(0)`, opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(.1, .5, .5, 1)'
+                }).onfinish = () => p.remove();
+            }
+        }
+
+        function celebrate() {
+            createConfetti();
+            // ပူပေါင်းအများကြီးတစ်ပြိုင်နက်လွှတ်မယ်
+            for(let i=0; i<15; i++) {
+                setTimeout(createBalloon, i * 150);
+            }
+        }
+
+        // စတင်ချိန်မှာ စာကို စရေးမယ်
+        window.onload = () => {
+            setTimeout(typeWriter, 1000); // ၁ စက္ကန့်အကြာမှာ စရေးမယ်
+            setInterval(createBalloon, 2000); // ပုံမှန် ပူပေါင်းလေးတွေ လွှတ်ပေးနေမယ်
+        };
+    </script>
+</body>
+</html>
+
+```
